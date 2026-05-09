@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroSpace — Explore the Universe</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Exo+2:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ LOADER ═══════════════════════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+      <div class="loader-ring"></div>
+      <span class="loader-text">INITIALIZING</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ NAVBAR ══════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">ASTRO<em>SPACE</em></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#planets">Planets</a></li>
+      <li><a href="#facts">Space Facts</a></li>
+      <li><a href="#asteroids">Asteroids</a></li>
+      <li><a href="#apod">NASA APOD</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="Search planets…" autocomplete="off" />
+        <span class="search-icon">⌕</span>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">☀</button>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#planets" class="mm-link">Planets</a></li>
+      <li><a href="#facts" class="mm-link">Space Facts</a></li>
+      <li><a href="#asteroids" class="mm-link">Asteroids</a></li>
+      <li><a href="#apod" class="mm-link">NASA APOD</a></li>
+      <li><a href="#gallery" class="mm-link">Gallery</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════ HERO ════════════════════════════════ -->
+  <section id="hero">
+    <canvas id="starfield"></canvas>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal-up">MISSION CONTROL — DEEP SPACE INTERFACE</p>
+      <h1 class="hero-title">
+        <span id="typingTarget"></span><span class="cursor">|</span>
+      </h1>
+      <p class="hero-sub reveal-up">Navigate the cosmos. Explore planets, track asteroids,<br/>and witness the universe in real time.</p>
+      <a href="#planets" class="cta-btn reveal-up">
+        <span>EXPLORE NOW</span>
+        <i class="btn-glow"></i>
+      </a>
+    </div>
+    <div class="hero-clock">
+      <span class="clock-label">UNIVERSAL TIME</span>
+      <span id="liveClock"></span>
+    </div>
+    <div class="scroll-hint">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PLANETS ═════════════════════════════ -->
+  <section id="planets" class="section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">SOLAR SYSTEM</span>
+      <h2>Planetary Atlas</h2>
+      <p>Eight worlds. Infinite mysteries.</p>
+    </div>
+    <div class="planets-grid" id="planetsGrid"></div>
+  </section>
+
+  <!-- ═══════════════════════════════ PLANET MODAL ════════════════════════ -->
+  <div id="planetModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ FACTS ═══════════════════════════════ -->
+  <section id="facts" class="section alt-section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">KNOWLEDGE BASE</span>
+      <h2>Daily Space Fact</h2>
+      <p>The cosmos is stranger than you think.</p>
+    </div>
+    <div class="fact-container reveal-up">
+      <div class="fact-card" id="factCard">
+        <div class="fact-category" id="factCategory">BLACK HOLES</div>
+        <p id="factText"></p>
+        <div class="fact-number" id="factNumber">01 / 24</div>
+      </div>
+      <button class="fact-btn" id="newFactBtn">⟳ &nbsp;GENERATE NEW FACT</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ ASTEROIDS ═══════════════════════════ -->
+  <section id="asteroids" class="section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">NEAR-EARTH OBJECTS</span>
+      <h2>Asteroid Tracker</h2>
+      <p>Space rocks hurtling through the void.</p>
+    </div>
+    <div class="asteroids-grid" id="asteroidsGrid"></div>
+  </section>
+
+  <!-- ═══════════════════════════════ APOD ════════════════════════════════ -->
+  <section id="apod" class="section alt-section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">NASA • LIVE DATA</span>
+      <h2>Astronomy Picture of the Day</h2>
+      <p>Real imagery from the edge of the universe.</p>
+    </div>
+    <div class="apod-card reveal-up" id="apodCard">
+      <div class="apod-loader">Loading NASA data…</div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ GALLERY ═════════════════════════════ -->
+  <section id="gallery" class="section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">VISUAL ARCHIVES</span>
+      <h2>Space Gallery</h2>
+      <p>Imagery from the depths of the cosmos.</p>
+    </div>
+    <div class="carousel-wrapper reveal-up">
+      <button class="carousel-btn prev" id="carouselPrev">‹</button>
+      <div class="carousel-track-wrapper">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+      <button class="carousel-btn next" id="carouselNext">›</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">✦ ASTRO<em>SPACE</em></div>
+      <p>Built with curiosity. Data sourced from NASA Open APIs.</p>
+      <p class="footer-copy">© 2025 AstroSpace. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════ BACK TO TOP ══════════════════════════ -->
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
